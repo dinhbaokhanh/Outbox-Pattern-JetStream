@@ -325,15 +325,6 @@ processed_events → 1 row với eventId = 'test-dup-1'
 
 ---
 
-## Checklist
-
-- [ ] **Test 1** — Rollback: API trả 500, `orders` và `outbox_events` đều = 0 row
-- [ ] **Test 2** — Outage: NATS tắt, order vẫn 201, worker tự publish bù sau khi NATS sống lại
-- [ ] **Test 3** — Redelivery: Notification Service restart, tự nhận event bỏ lỡ
-- [ ] **Test 4** — Idempotency: publish 3 lần cùng eventId, chỉ có 1 notification trong DB
-
----
-
 ## Troubleshooting
 
 | Lỗi                                   | Nguyên nhân                                 | Fix                                                        |
