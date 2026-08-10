@@ -1,0 +1,17 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: app
+    ports:
+      - "5433:5432"
+
+  nats:
+    image: nats:2.10-alpine
+    command: ["-js"]        # bật JetStream
+    ports:
+      - "4222:4222"
+      - "8222:8222"          # monitoring UI: http://localhost:8222
